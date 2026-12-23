@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 14 10 14;
+    --foreground: 250 244 234;
+    --card: 30 27 46;
+    --card-border: 61 56 96;
+    --muted: 45 40 69;
+    --muted-fg: 160 152 190;
+    --accent-gold: 240 190 90;
+    --accent-sage: 90 148 112;
+    --accent-red: 200 56 74;
+  }
+
+  * { @apply border-ink-700; }
+
+  body {
+    @apply bg-ink-950 text-parchment-50 font-body antialiased;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(61,56,96,0.4) 0%, transparent 60%);
+  }
+
+  h1, h2, h3 { @apply font-display; }
+
+  ::-webkit-scrollbar        { width: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-ink-900; }
+  ::-webkit-scrollbar-thumb  { @apply bg-ink-600 rounded-full; }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(30, 27, 46, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-gold-400 to-parchment-100 bg-clip-text text-transparent;
+  }
+}
